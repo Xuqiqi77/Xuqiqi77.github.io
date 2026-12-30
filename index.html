@@ -1,41 +1,45 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jiabo Xu</title>
   <style>
-    :root { color-scheme: light dark; }
+    :root { color-scheme: light dark; --paper: #f7faf9; --ink: #172e42; --accent: #087267; --muted: #526779; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #11222e; --ink: #ecf4f6; --accent: #71dbca; --muted: #b4c6d3; }
+    }
     body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      font: 1rem/1.8 system-ui, sans-serif;
+      margin: 0; min-height: 100vh; min-height: 100svh;
+      display: grid; place-items: center;
+      background: var(--paper); color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
     }
-    main { width: min(32rem, 86%); padding: 3rem 0; }
-    h1 { margin: 0; font-size: 2.6rem; letter-spacing: -.04em; line-height: 1.2; }
-    h2 { margin: 2rem 0 .45rem; font-size: 1rem; }
-    p { margin: .25rem 0; }
-    .education { display: grid; grid-template-columns: 8em 1fr; }
-    span { opacity: .72; font-variant-numeric: tabular-nums; }
-    a { display: inline-block; margin-top: 2rem; color: inherit; text-underline-offset: .3em; }
-    a:hover, a:focus-visible { color: light-dark(#304fc9, #a2baff); }
-    @media (max-width: 510px) {
-      .education { grid-template-columns: 1fr; margin-bottom: .75rem; }
-      span { font-size: .9rem; }
-    }
+    main { width: min(34rem, 86%); padding: 3rem 0; }
+    h1 { margin: 0; font-size: 3rem; letter-spacing: -.05em; line-height: 1.1; }
+    h1::after { content: "."; color: var(--accent); }
+    h2 { margin: 2.2rem 0 .65rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    p { margin: 0; }
+    .school { font-size: 1.12rem; font-weight: 600; }
+    .department, span { color: var(--muted); }
+    .degree { display: flex; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; margin-top: .65rem; }
+    span { font-variant-numeric: tabular-nums; font-size: .92rem; }
+    b { color: var(--accent); margin: 0 .45rem; }
+    a { display: inline-block; margin-top: 2.2rem; color: var(--accent); font-weight: 600; text-underline-offset: .3em; }
+    a:hover, a:focus-visible { color: var(--ink); }
+    @media (max-width: 400px) { .degree { flex-direction: column; gap: 0; } }
   </style>
 </head>
 <body>
   <main>
     <h1>Jiabo Xu</h1>
-    <h2>教育经历</h2>
-    <p class="education"><span>2026 — 至今</span>上海交通大学计算机学院 · 硕士在读</p>
-    <p class="education"><span>2022 — 2026</span>上海交通大学计算机学院 · 本科</p>
-    <h2>研究兴趣</h2>
-    <p>大语言模型智能体、上下文工程、长程规划</p>
+    <h2>Education</h2>
+    <p class="school">Shanghai Jiao Tong University</p>
+    <p class="department">School of Computer Science</p>
+    <p class="degree">Master’s Student <span>2026 – Present</span></p>
+    <p class="degree">Undergraduate <span>2022 – 2026</span></p>
+    <h2>Research Interests</h2>
+    <p>Agent <b>·</b> Embodied Agent</p>
     <a href="https://github.com/Xuqiqi77/Paper-Reading">Paper-Reading ↗</a>
   </main>
 </body>
