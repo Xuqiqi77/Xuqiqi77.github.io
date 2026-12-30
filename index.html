@@ -1,88 +1,42 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-CN">
 <head>
-  <title>Agora Web Voice</title>
-  <script src="https://download.agora.io/sdk/release/AgoraRTC_N.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jiabo Xu</title>
   <style>
+    :root { color-scheme: light dark; }
     body {
-      font-family: sans-serif;
-      margin: 20px;
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      font: 1rem/1.8 system-ui, sans-serif;
     }
-    textarea {
-      width: 100%;
-      height: 200px;
-      margin-top: 20px;
-      resize: none;
-    }
-    button {
-      margin-right: 10px;
-      padding: 10px 20px;
+    main { width: min(32rem, 86%); padding: 3rem 0; }
+    h1 { margin: 0; font-size: 2.6rem; letter-spacing: -.04em; line-height: 1.2; }
+    h2 { margin: 2rem 0 .45rem; font-size: 1rem; }
+    p { margin: .25rem 0; }
+    .education { display: grid; grid-template-columns: 8em 1fr; }
+    span { opacity: .72; font-variant-numeric: tabular-nums; }
+    a { display: inline-block; margin-top: 2rem; color: inherit; text-underline-offset: .3em; }
+    a:hover, a:focus-visible { color: light-dark(#304fc9, #a2baff); }
+    @media (max-width: 510px) {
+      .education { grid-template-columns: 1fr; margin-bottom: .75rem; }
+      span { font-size: .9rem; }
     }
   </style>
 </head>
 <body>
-  <h2>Agora Web 语音通话</h2>
-  <button onclick="join()">加入频道</button>
-  <button onclick="leave()">离开频道</button>
-
-  <textarea id="log" readonly></textarea>
-
-  <script>
-    const appId = "22c189ff53e245f1877a769bef20f9cc";
-    const token = null;
-    const channel = "Unity";
-
-    const client = AgoraRTC.createClient({ mode: "rtc", codec: "vp8" });
-    let localTrack;
-
-    const logArea = document.getElementById("log");
-
-    function log(message) {
-      const time = new Date().toLocaleTimeString();
-      logArea.value += `[${time}] ${message}\n`;
-      logArea.scrollTop = logArea.scrollHeight;
-      console.log(message);
-    }
-
-    async function join() {
-      log("尝试加入频道...");
-      await client.join(appId, channel, token, null);
-      log("成功加入频道");
-
-      localTrack = await AgoraRTC.createMicrophoneAudioTrack();
-      await client.publish([localTrack]);
-      log("发布本地音频流");
-
-      client.on("user-published", async (user, mediaType) => {
-        log(`检测到远端用户 ${user.uid} 发布了媒体类型: ${mediaType}`);
-        await client.subscribe(user, mediaType);
-        log(`已订阅用户 ${user.uid} 的 ${mediaType} 流`);
-
-        if (mediaType === "audio") {
-          user.audioTrack.play();
-          log(`正在播放用户 ${user.uid} 的音频`);
-        }
-      });
-
-      client.on("user-unpublished", (user, mediaType) => {
-        log(`用户 ${user.uid} 停止发布 ${mediaType} 流`);
-      });
-
-      client.on("user-left", user => {
-        log(`用户 ${user.uid} 离开频道`);
-      });
-    }
-
-    async function leave() {
-      log("离开频道中...");
-      await client.leave();
-      if (localTrack) {
-        localTrack.stop();
-        localTrack.close();
-        log("关闭本地音频轨道");
-      }
-      log("已离开频道");
-    }
-  </script>
+  <main>
+    <h1>Jiabo Xu</h1>
+    <h2>教育经历</h2>
+    <p class="education"><span>2026 — 至今</span>上海交通大学计算机学院 · 硕士在读</p>
+    <p class="education"><span>2022 — 2026</span>上海交通大学计算机学院 · 本科</p>
+    <h2>研究兴趣</h2>
+    <p>大语言模型智能体、上下文工程、长程规划</p>
+    <a href="https://github.com/Xuqiqi77/Paper-Reading">Paper-Reading ↗</a>
+  </main>
 </body>
 </html>
